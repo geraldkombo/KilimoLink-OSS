@@ -1,5 +1,5 @@
 # Internews Innovation Pilot Application Content
-**Deadline:** 30 June 2026 | **Target:** $5,000–$30,000
+**Deadline:** 30 June 2026 | **Target:** $5,000-$30,000
 
 ## 1. Project Title
 **The Price Transparency Oracle: Fighting Information Poverty in Urban Food Systems**

@@ -1,4 +1,4 @@
-# KilimoLink Direct — Production Verification Runbook
+# KilimoLink Direct - Production Verification Runbook
 
 Use this after merging the final MR.
 

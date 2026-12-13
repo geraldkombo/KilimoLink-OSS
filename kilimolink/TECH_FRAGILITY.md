@@ -1,9 +1,9 @@
-# KilimoLink Direct — Technical Fragility Checklist
+# KilimoLink Direct - Technical Fragility Checklist
 
 ## #1 live-demo risk
 
-**Backend cold start on Render free tier.**  
-If the first API call happens on stage, the app may look broken for 20–60 seconds. The demo must use preloaded pages, a pre-warmed health endpoint, and a no-internet screen-recording fallback.
+**Backend cold start on Render free tier.** 
+If the first API call happens on stage, the app may look broken for 20-60 seconds. The demo must use preloaded pages, a pre-warmed health endpoint, and a no-internet screen-recording fallback.
 
 ---
 
@@ -35,11 +35,11 @@ Use these settings for the NestJS backend service:
 - **Start command from backend root:** `npm run start`
 - **Health path:** `/api/v1/health`
 - **Required env vars:**
-  - `DATABASE_URL`
-  - `JWT_SECRET`
-  - `DISABLE_REDIS=true` if Redis is not provisioned
-  - `MOCK_PAYMENTS=true` for demo payments
-  - `NODE_ENV=production`
+ - `DATABASE_URL`
+ - `JWT_SECRET`
+ - `DISABLE_REDIS=true` if Redis is not provisioned
+ - `MOCK_PAYMENTS=true` for demo payments
+ - `NODE_ENV=production`
 
 Check Render logs for:
 

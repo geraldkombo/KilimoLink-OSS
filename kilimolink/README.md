@@ -60,27 +60,27 @@ To give Nairobi City County real-time food system visibility before climate shoc
 ## Architecture
 
 ```
-                    ┌──────────────────────────────────────┐
-                    │         React SPA (Vite)              │
-                    │  MUI v6 / Leaflet / Recharts / p5.js  │
-                    └──────────────┬───────────────────────┘
-                                   │ HTTP / JWT
-                    ┌──────────────▼───────────────────────┐
-                    │       NestJS API Server              │
-                    │    /api/v1/* — 20+ endpoints          │
-                    │                                      │
-                    │  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐│
-                    │  │Auth  │ │Market│ │Orders│ │ AI   ││
-                    │  └──────┘ └──────┘ └──────┘ └──────┘│
-                    │  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐│
-                    │  │Oracle│ │Admin │ │Users │ │Health││
-                    │  └──────┘ └──────┘ └──────┘ └──────┘│
-                    └──────┬──────────────┬───────────────┘
-                           │              │
-                    ┌──────▼──────┐ ┌──────▼──────┐
-                    │  PostgreSQL  │ │    Redis     │
-                    │  (Prisma)    │ │   (Cache)    │
-                    └─────────────┘ └─────────────┘
+ ┌──────────────────────────────────────┐
+ │ React SPA (Vite) │
+ │ MUI v6 / Leaflet / Recharts / p5.js │
+ └──────────────┬───────────────────────┘
+ │ HTTP / JWT
+ ┌──────────────▼───────────────────────┐
+ │ NestJS API Server │
+ │ /api/v1/* - 20+ endpoints │
+ │ │
+ │ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐│
+ │ │Auth │ │Market│ │Orders│ │ AI ││
+ │ └──────┘ └──────┘ └──────┘ └──────┘│
+ │ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐│
+ │ │Oracle│ │Admin │ │Users │ │Health││
+ │ └──────┘ └──────┘ └──────┘ └──────┘│
+ └──────┬──────────────┬───────────────┘
+ │ │
+ ┌──────▼──────┐ ┌──────▼──────┐
+ │ PostgreSQL │ │ Redis │
+ │ (Prisma) │ │ (Cache) │
+ └─────────────┘ └─────────────┘
 ```
 
 ### Data Flow
@@ -103,11 +103,11 @@ To give Nairobi City County real-time food system visibility before climate shoc
 | **Frontend** | React + Vite + MUI | 19 / 6 |
 | **Database** | PostgreSQL (via Prisma) | 16 |
 | **Cache** | Redis | 7 |
-| **Auth** | JWT (passport) + bcrypt OTP | — |
+| **Auth** | JWT (passport) + bcrypt OTP | - |
 | **Maps** | Leaflet / react-leaflet | 1.9 |
 | **Charts** | Recharts | 3.8 |
 | **API Docs** | Swagger (NestJS) | 11 |
-| **Security** | Helmet + Throttler + CORS | — |
+| **Security** | Helmet + Throttler + CORS | - |
 
 ---
 
@@ -118,14 +118,14 @@ All endpoints are prefixed with `/api/v1/`.
 ### Health
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `GET` | `/health` | — | Liveness check |
+| `GET` | `/health` | - | Liveness check |
 
 ### Auth
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `POST` | `/auth/login-email` | — | Login/signup with email |
-| `POST` | `/auth/otp` | — | Send OTP (mock) |
-| `POST` | `/auth/verify` | — | Verify OTP (mock) |
+| `POST` | `/auth/login-email` | - | Login/signup with email |
+| `POST` | `/auth/otp` | - | Send OTP (mock) |
+| `POST` | `/auth/verify` | - | Verify OTP (mock) |
 
 ### Users
 | Method | Endpoint | Auth | Description |
@@ -137,7 +137,7 @@ All endpoints are prefixed with `/api/v1/`.
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
 | `POST` | `/products` | JWT+Farmer | Create product listing |
-| `GET` | `/products` | — | List products (with lat/lng sort) |
+| `GET` | `/products` | - | List products (with lat/lng sort) |
 
 ### Orders
 | Method | Endpoint | Auth | Description |
@@ -153,12 +153,12 @@ All endpoints are prefixed with `/api/v1/`.
 ### Oracle
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `GET` | `/oracle/prices` | — | Price snapshot |
+| `GET` | `/oracle/prices` | - | Price snapshot |
 
 ### Admin
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `POST` | `/admin/auth/login` | — | Admin login |
+| `POST` | `/admin/auth/login` | - | Admin login |
 | `GET` | `/admin/impact` | JWT+Admin | Impact metrics |
 | `GET` | `/admin/users` | JWT+Admin | List all users |
 | `GET` | `/admin/products` | JWT+Admin | List all products |
@@ -191,7 +191,7 @@ cp backend/.env.example backend/.env
 cp web/.env.example web/.env
 # Edit .env files with your configuration
 
-# 3. Start PostgreSQL and Redis (Docker, optional — demo mode works without)
+# 3. Start PostgreSQL and Redis (Docker, optional - demo mode works without)
 docker compose up -d db redis
 
 # 4. Generate Prisma client and push schema
@@ -244,11 +244,11 @@ cd backend && npm test -- --testPathPattern=auth
 ## Docker Production
 
 ### Production Stack
-- **Nginx** — Reverse proxy with TLS, rate limiting, gzip, security headers
-- **Backend** — NestJS with multi-stage build, non-root user, health checks
-- **Web** — Static files served by Nginx, API proxied to backend
-- **PostgreSQL** — Persistent data storage
-- **Redis** — In-memory cache
+- **Nginx** - Reverse proxy with TLS, rate limiting, gzip, security headers
+- **Backend** - NestJS with multi-stage build, non-root user, health checks
+- **Web** - Static files served by Nginx, API proxied to backend
+- **PostgreSQL** - Persistent data storage
+- **Redis** - In-memory cache
 
 ### Run Full Stack
 
@@ -292,40 +292,40 @@ The repo-root `render.yaml` blueprint provisions the API service plus managed Po
 
 ```
 kilimolink/
-├── backend/                  # NestJS API (45 source files)
-│   ├── src/
-│   │   ├── admin/            # Admin dashboard (auth, impact, CRUD, seed)
-│   │   ├── ai/               # AI price suggestion service
-│   │   ├── auth/             # JWT auth, email login, OTP
-│   │   ├── common/
-│   │   │   ├── auth/         # Guards, decorators (JWT, Roles)
-│   │   │   ├── notifications/# SMS/Push transport
-│   │   │   ├── payments/     # Payment service scaffold
-│   │   │   ├── prisma/       # Database client (PostgreSQL)
-│   │   │   └── redis/        # Caching with graceful degradation
-│   │   ├── health/           # Health check endpoint
-│   │   ├── market/           # Product listing/creation
-│   │   ├── oracle/           # Price oracle
-│   │   ├── orders/           # Order management
-│   │   └── users/            # User profile
-│   ├── prisma/
-│   │   ├── schema.prisma     # 10 models + 4 enums
-│   │   ├── seed.ts           # Database seed script
-│   │   └── seed_data/        # JSON datasets (KNBS, products)
-│   └── test/                 # 9 e2e suites (Jest)
-├── web/                      # React SPA (19 source files)
-│   ├── src/
-│   │   ├── app/              # App shell, routing, contexts
-│   │   ├── pages/            # 8 route pages
-│   │   ├── components/       # Reusable UI components
-│   │   ├── services/         # API client, auth, security
-│   │   └── types/            # Type declarations
-│   └── public/               # Static assets
-├── mcp-server/               # MCP server (market/weather tools)
-├── mobile/                   # React Native app scaffold
-├── docker-compose.yml        # Full production stack
-├── AGENTS.md                 # AI agent development guide
-└── .github/workflows/        # CI + Deploy pipelines
+├── backend/ # NestJS API (45 source files)
+│ ├── src/
+│ │ ├── admin/ # Admin dashboard (auth, impact, CRUD, seed)
+│ │ ├── ai/ # AI price suggestion service
+│ │ ├── auth/ # JWT auth, email login, OTP
+│ │ ├── common/
+│ │ │ ├── auth/ # Guards, decorators (JWT, Roles)
+│ │ │ ├── notifications/# SMS/Push transport
+│ │ │ ├── payments/ # Payment service scaffold
+│ │ │ ├── prisma/ # Database client (PostgreSQL)
+│ │ │ └── redis/ # Caching with graceful degradation
+│ │ ├── health/ # Health check endpoint
+│ │ ├── market/ # Product listing/creation
+│ │ ├── oracle/ # Price oracle
+│ │ ├── orders/ # Order management
+│ │ └── users/ # User profile
+│ ├── prisma/
+│ │ ├── schema.prisma # 10 models + 4 enums
+│ │ ├── seed.ts # Database seed script
+│ │ └── seed_data/ # JSON datasets (KNBS, products)
+│ └── test/ # 9 e2e suites (Jest)
+├── web/ # React SPA (19 source files)
+│ ├── src/
+│ │ ├── app/ # App shell, routing, contexts
+│ │ ├── pages/ # 8 route pages
+│ │ ├── components/ # Reusable UI components
+│ │ ├── services/ # API client, auth, security
+│ │ └── types/ # Type declarations
+│ └── public/ # Static assets
+├── mcp-server/ # MCP server (market/weather tools)
+├── mobile/ # React Native app scaffold
+├── docker-compose.yml # Full production stack
+├── AGENTS.md # AI agent development guide
+└── .github/workflows/ # CI + Deploy pipelines
 ```
 
 ---
@@ -347,13 +347,13 @@ kilimolink/
 
 ## Team
 
-Gerald Kombo (lead) — built agent-assisted with opencode.ai.
+Gerald Kombo (lead) - built agent-assisted with opencode.ai.
 
 ---
 
 ## License
 
-[MIT](../LICENSE) — See LICENSE file at repository root.
+[MIT](../LICENSE) - See LICENSE file at repository root.
 
 ---
 

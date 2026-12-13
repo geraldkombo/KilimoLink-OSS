@@ -10,32 +10,32 @@ Prerequisites: Node 22, npm. Postgres and Redis are optional for local web devel
 # Backend
 cd kilimolink/backend
 npm install --legacy-peer-deps
-copy .env.example .env        # Windows; on macOS/Linux use cp
+copy .env.example .env # Windows; on macOS/Linux use cp
 # set DATABASE_URL and a strong JWT_SECRET in .env
 npx prisma generate && npx prisma db push
-npm run prisma:seed           # demo farmers, products, KNBS sample data
-npm run start                 # http://localhost:3000/api/v1 (Swagger: /api/v1/docs)
+npm run prisma:seed # demo farmers, products, KNBS sample data
+npm run start # http://localhost:3000/api/v1 (Swagger: /api/v1/docs)
 
 # Web (separate terminal)
 cd kilimolink/web
 npm install
-npm run dev                   # http://localhost:5173
+npm run dev # http://localhost:5173
 ```
 
 ## Before opening a pull request
 
 1. Keep the change focused; one feature or fix per pull request.
 2. Add or update tests for behavior changes. Every new feature ships with tests.
-3. Run the checks locally — CI runs the same suites on every push:
-   - Backend: `cd kilimolink/backend && npm test`
-   - Web: `cd kilimolink/web && npm run test`
-   - Builds: `npm run build` in each app.
+3. Run the checks locally - CI runs the same suites on every push:
+ - Backend: `cd kilimolink/backend && npm test`
+ - Web: `cd kilimolink/web && npm run test`
+ - Builds: `npm run build` in each app.
 4. Keep TypeScript strict-clean and API routes under `/api/v1`.
 5. Never commit secrets. Use `.env` locally; `.env.example` files may only contain placeholders. See [SECURITY.md](SECURITY.md).
 
 ## Good first issues
 
-Look for issues labelled `good first issue` — e.g. Edge Functions contract tests, KNBS/AFA data-refresh scripting, and documentation fixes. If an issue is unclear, comment and ask before starting.
+Look for issues labelled `good first issue` - e.g. Edge Functions contract tests, KNBS/AFA data-refresh scripting, and documentation fixes. If an issue is unclear, comment and ask before starting.
 
 ## Conduct
 
