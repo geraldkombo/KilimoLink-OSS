@@ -15,10 +15,20 @@ async function hmacKey(secret) {
   return crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 }
 
+const PLACEHOLDERS = new Set([
+  'change_me_in_production',
+  'placeholder-REDACTED-ROTATE-THIS-SECRET',
+  'dev-secret',
+  'test-secret',
+  'ci-test-secret',
+]);
+
 export function resolveSecret(env) {
   const s = env.JWT_SECRET;
-  if (s && s !== 'change_me_in_production') return s;
-  return 'dev-secret';
+  if (typeof s !== 'string' || s.trim() === '' || PLACEHOLDERS.has(s)) {
+    throw new Error('JWT_SECRET must be set to a strong value');
+  }
+  return s;
 }
 
 export async function signToken(payload, env, expiresInSeconds = 7 * 24 * 3600) {

@@ -7,7 +7,7 @@ services:
     branch: master
     region: ohio
     buildCommand: npm ci --include=dev --legacy-peer-deps && npx prisma generate && npm run build
-    startCommand: sh -c "npx prisma db push --skip-generate || true; npm run start"
+    startCommand: sh -c "npx prisma db push --skip-generate; npm run start"
     healthCheckPath: /api/v1/health
     autoDeploy: true
     envVars:

@@ -8,7 +8,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     try {
       await this.$connect();
     } catch (err) {
-      console.warn('Database connection failed, continuing without DB:', (err as Error).message);
+      const code = (err as { code?: string })?.code ?? 'unknown';
+      console.warn(`Database connection failed (${code}), continuing without DB`);
     }
   }
 

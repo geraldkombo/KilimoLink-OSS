@@ -5,7 +5,7 @@
 [![CI](https://github.com/geraldkombo/KilimoLink/actions/workflows/ci.yml/badge.svg)](https://github.com/geraldkombo/KilimoLink/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/demo-live-success)](https://geraldkombo.github.io/KilimoLink/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](kilimolink/CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Live web app:** https://kilimolink.pages.dev - full mode: React SPA + API (Cloudflare Pages Functions) + D1 database, all same-origin.
 **Mirror:** https://geraldkombo.github.io/KilimoLink/ (same live API; falls back to an offline demo dataset if it is unreachable).
@@ -64,17 +64,17 @@ graph LR
  M -.-> R
 ```
 
-- **Edge backend (production):** Cloudflare Pages Functions + D1 (SQLite) - same-origin with the SPA, WebCrypto JWT/PBKDF2, see `docs/EDGE_API.md`
+- **Edge backend (production):** Cloudflare Pages Functions + D1 (SQLite) - same-origin with the SPA, WebCrypto JWT/PBKDF2, see [`kilimolink/docs/EDGE_API.md`](kilimolink/docs/EDGE_API.md)
 - **Backend (self-host):** NestJS 11, TypeScript 5.7, Prisma 6 (PostgreSQL), Redis (graceful degradation), Swagger at `/api/v1/docs`
 - **Web:** React 19, Vite 6, MUI 6, TanStack Query, Leaflet, Recharts
-- **Tests:** 9 Jest e2e suites (backend) + Vitest (web)
+- **Tests:** 12 Jest suites (backend: 11 e2e + redis-service) + Vitest (web)
 
 ## Repository layout
 
 ```
 kilimolink/
  backend/ NestJS API (15 modules) + Prisma schema, seed data, tests
- web/ React SPA (8 routes) + demo-mode dataset
+ web/ React SPA (9 routes) + demo-mode dataset
  mobile/ Expo scaffold (UI mockup)
  mcp-server/ MCP tool server (experimental)
  docs/ Architecture, deployment, data-refresh docs
@@ -86,15 +86,17 @@ render.yaml Render blueprint: API + managed Postgres
 
 ## Quick start
 
-Prerequisites: Node 22, npm. (Postgres + Redis optional - see demo mode.)
+Prerequisites: Node 22, npm. Postgres is required for the backend API path; Redis is optional (graceful degradation). Without a database, the web app alone serves its built-in demo dataset.
 
 ```bash
 # Backend
 cd kilimolink/backend
 npm install --legacy-peer-deps
-copy .env.example .env # set DATABASE_URL, JWT_SECRET
+copy .env.example .env # Windows; on macOS/Linux use: cp .env.example .env
+# set DATABASE_URL and a long random JWT_SECRET (32+ chars) in .env
 npx prisma generate && npx prisma db push
 npm run prisma:seed # demo farmers, products, KNBS sample data
+npm run build
 npm run start # http://localhost:3000/api/v1 (Swagger: /api/v1/docs)
 
 # Web (separate terminal)
@@ -104,6 +106,8 @@ npm run dev # http://localhost:5173
 ```
 
 Without a database, the web app automatically serves its built-in demo dataset.
+
+**Try the demo:** open https://kilimolink.pages.dev - the seeded demo dataset (demo farmer, sample products, KNBS reference prices) loads automatically with no login required. To explore authenticated flows locally, seed the backend database (above) and sign in with a seeded demo account, or register a new account through the web app.
 
 ### Environment variables
 
@@ -147,11 +151,11 @@ See [`docs/DATA_REFRESH.md`](kilimolink/docs/DATA_REFRESH.md) for the refresh pi
 
 ## Security
 
-See [`SECURITY.md`](kilimolink/SECURITY.md). Highlights: bcrypt password + OTP hashing with attempt throttling and lockout, helmet, rate limiting, JWT fail-fast in production, env-provisioned admins (no hardcoded role grants), payments mocked behind `MOCK_PAYMENTS`.
+See [SECURITY.md](SECURITY.md). Highlights: bcrypt password + OTP hashing with attempt throttling and lockout, helmet, rate limiting, JWT fail-fast in production, env-provisioned admins (no hardcoded role grants), payments mocked behind `MOCK_PAYMENTS`.
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](kilimolink/CONTRIBUTING.md) and [`AGENTS.md`](kilimolink/AGENTS.md) (dev conventions). Every new feature ships with tests; TypeScript strict; API routes under `/api/v1`.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [`AGENTS.md`](kilimolink/AGENTS.md) (dev conventions). Every new feature ships with tests; TypeScript strict; API routes under `/api/v1`.
 
 ## License
 
